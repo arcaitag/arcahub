@@ -8,7 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/input";
 import { Combo, type ComboOption } from "@/components/ui/combo";
 import { lookupBase, lookupCustomerRelations, lookupCustomers } from "@/lib/actions/lookups";
-import { saveTimeEntry } from "@/lib/actions/time";
+import { deleteTimeEntry, saveTimeEntry } from "@/lib/actions/time";
+import { ConfirmDialog } from "@/components/ui/confirm";
+import { Trash2 } from "lucide-react";
 import type { TimeEntryPrefill } from "@/components/app/shell-context";
 import { todayCH } from "@/lib/format";
 
@@ -98,6 +100,22 @@ export function TimeEntrySheet({ open, onOpenChange, prefill, canEditOthers }: {
       description={locked ? "Dieser Eintrag ist verrechnet und kann nicht mehr geändert werden." : "Aufwand auf Kunde, Ticket oder Projekt buchen"}
       footer={
         <>
+          {p.id && !locked && (
+            <ConfirmDialog
+              title="Zeiteintrag löschen?"
+              description="Der Eintrag wird endgültig entfernt."
+              confirmLabel="Löschen"
+              destructive
+              onConfirm={async () => {
+                const r = await deleteTimeEntry(p.id!);
+                if (!r.ok) return toast.error(r.error);
+                toast.success("Zeiteintrag gelöscht");
+                onOpenChange(false);
+                router.refresh();
+              }}
+              trigger={<Button variant="ghost" className="mr-auto text-[var(--tone-red-fg)]"><Trash2 /> Löschen</Button>}
+            />
+          )}
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
             Abbrechen
           </Button>
