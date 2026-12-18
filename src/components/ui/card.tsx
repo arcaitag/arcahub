@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("min-w-0 rounded-lg border border-border bg-surface shadow-xs", className)} {...props} />;
+  return <div className={cn("min-w-0 rounded-lg border border-border bg-surface shadow-card", className)} {...props} />;
 }
 
 export function CardHeader({ title, description, actions, className }: { title: React.ReactNode; description?: React.ReactNode; actions?: React.ReactNode; className?: string }) {

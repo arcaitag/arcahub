@@ -13,14 +13,14 @@ export function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(href + "/");
 }
 
-export function SidebarNav({ sections, collapsed, badges, onNavigate }: { sections: NavSection[]; collapsed: boolean; badges: Record<string, number>; onNavigate?: () => void }) {
+export function SidebarNav({ sections, collapsed, badges, onNavigate, large }: { sections: NavSection[]; collapsed: boolean; badges: Record<string, number>; onNavigate?: () => void; large?: boolean }) {
   const pathname = usePathname();
   return (
-    <nav className="flex-1 overflow-y-auto px-2.5 pb-4" aria-label="Hauptnavigation">
+    <nav className={cn("flex-1 overflow-y-auto pb-4", large ? "px-3" : "px-2.5")} aria-label="Hauptnavigation">
       {sections.map((s) => (
-        <div key={s.label} className="mt-4 first:mt-1">
-          {collapsed ? <div className="mx-2 mb-2 h-px bg-border" /> : <p className="mb-1 px-2.5 text-2xs font-semibold uppercase tracking-[0.06em] text-subtle">{s.label}</p>}
-          <ul className="space-y-px">
+        <div key={s.label} className={cn(large ? "mt-6 first:mt-2" : "mt-5 first:mt-1")}>
+          {collapsed ? <div className="mx-2 mb-2 h-px bg-border" /> : <p className={cn("mb-1.5 font-semibold text-subtle", large ? "px-3 text-[13px]" : "px-2.5 text-xs")}>{s.label}</p>}
+          <ul className={cn(large ? "space-y-1" : "space-y-0.5")}>
             {s.items.map((it) => {
               const on = isActive(pathname, it.href);
               const badge = it.badge ? badges[it.badge] : 0;
@@ -30,14 +30,21 @@ export function SidebarNav({ sections, collapsed, badges, onNavigate }: { sectio
                   onClick={onNavigate}
                   aria-current={on ? "page" : undefined}
                   className={cn(
-                    "group relative flex h-8 items-center gap-2.5 rounded-md px-2.5 text-sm transition-colors",
-                    on ? "bg-brand-soft font-medium text-brand-soft-fg" : "text-muted hover:bg-surface-3 hover:text-fg",
+                    "group relative flex items-center transition-colors",
+                    large ? "h-12 gap-3 rounded-xl px-2 text-[16px]" : "h-9 gap-2.5 rounded-lg px-2.5 text-sm",
+                    on ? "bg-brand-soft font-semibold text-brand-soft-fg" : "text-muted hover:bg-surface-3 hover:text-fg active:bg-surface-3",
                     collapsed && "justify-center px-0",
                   )}
                 >
-                  <NavIcon name={it.icon} className={cn("size-[17px] shrink-0", on ? "text-brand" : "text-subtle group-hover:text-muted")} />
+                  {large ? (
+                    <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-[11px] transition-colors", on ? "bg-brand text-white shadow-xs" : "bg-surface-3 text-muted")}>
+                      <NavIcon name={it.icon} className="size-[19px]" />
+                    </span>
+                  ) : (
+                    <NavIcon name={it.icon} className={cn("size-[18px] shrink-0", on ? "text-brand" : "text-subtle group-hover:text-muted")} />
+                  )}
                   {!collapsed && <span className="truncate">{it.label}</span>}
-                  {!collapsed && badge > 0 && <span className="ml-auto rounded px-1.5 text-2xs font-semibold tabular text-subtle">{badge}</span>}
+                  {!collapsed && badge > 0 && <span className={cn("ml-auto rounded-full px-2 font-semibold tabular", large ? "bg-brand text-xs leading-6 text-white" : "bg-surface-3 text-2xs leading-5 text-muted")}>{badge}</span>}
                   {collapsed && badge > 0 && <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-brand" />}
                 </Link>
               );
@@ -64,8 +71,8 @@ export function Sidebar({ sections, collapsed, onToggle, badges }: { sections: N
   return (
     <aside
       className={cn(
-        "sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-border bg-surface transition-[width] duration-200 lg:flex",
-        collapsed ? "w-[60px]" : "w-[236px]",
+        "sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-border bg-surface-2 transition-[width] duration-200 lg:flex",
+        collapsed ? "w-[64px]" : "w-[248px]",
       )}
     >
       <div className={cn("flex h-14 items-center gap-2 px-4", collapsed && "justify-center px-0")}>

@@ -20,6 +20,14 @@ import type { RunningTimer } from "@/lib/data/shell";
 
 export type ShellUser = { id: string; fullName: string; email: string; initials: string; roleName: string | null; jobTitle: string | null; theme: string };
 
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 5) return "Gute Nacht";
+  if (h < 11) return "Guten Morgen";
+  if (h < 17) return "Guten Tag";
+  return "Guten Abend";
+}
+
 export function AppShell({
   children, nav, user, permissions, collapsed: initialCollapsed, timer, unread, badges, devSwitch,
 }: {
@@ -81,33 +89,50 @@ export function AppShell({
         {/* Mobile Navigation */}
         <D.Root open={mobileOpen} onOpenChange={setMobileOpen}>
           <D.Portal>
-            <D.Overlay className="fixed inset-0 z-50 bg-overlay lg:hidden" />
-            <D.Content className="fixed inset-y-0 left-0 z-50 flex w-[272px] flex-col border-r border-border bg-surface shadow-pop outline-none lg:hidden">
+            <D.Overlay className="fixed inset-0 z-50 bg-overlay backdrop-blur-[2px] lg:hidden" />
+            <D.Content className="fixed inset-y-0 left-0 z-50 flex w-[86vw] max-w-[340px] flex-col rounded-r-[28px] bg-surface shadow-pop outline-none data-[state=open]:animate-[drawer-in_220ms_cubic-bezier(0.2,0.8,0.2,1)] lg:hidden">
               <D.Title className="sr-only">Navigation</D.Title>
               <D.Description className="sr-only">Hauptnavigation</D.Description>
-              <div className="flex h-14 items-center justify-between px-4">
-                <span className="flex items-center gap-2">
-                  <ArcaLogo className="h-[17px] w-auto" />
-                  <span className="border-l border-border pl-2 text-sm font-semibold">Hub</span>
+              <div className="flex items-center justify-between px-5 pb-2 pt-[max(1.25rem,env(safe-area-inset-top))]">
+                <span className="flex items-center gap-2.5">
+                  <ArcaLogo className="h-[20px] w-auto" />
+                  <span className="border-l border-border-strong pl-2.5 text-[15px] font-semibold">Hub</span>
                 </span>
-                <D.Close className="rounded-md p-1 text-subtle hover:bg-surface-3" aria-label="Schliessen">
-                  <X className="size-4" />
+                <D.Close className="flex size-10 items-center justify-center rounded-full bg-surface-3 text-muted active:bg-border" aria-label="Schliessen">
+                  <X className="size-5" />
                 </D.Close>
               </div>
-              <SidebarNav sections={nav} collapsed={false} badges={badges} onNavigate={() => setMobileOpen(false)} />
+              <div className="mx-4 mt-3 flex items-center gap-3 rounded-2xl bg-gradient-to-br from-[var(--brand-soft)] to-[var(--surface-3)] p-3.5">
+                <Avatar initials={user.initials} className="size-11 bg-brand text-[15px] text-white ring-0" />
+                <div className="min-w-0">
+                  <p className="truncate text-[16px] font-semibold text-fg">{greeting()}, {user.fullName.split(" ")[0]}</p>
+                  <p className="truncate text-[13px] text-muted">{user.roleName ?? user.jobTitle ?? user.email}</p>
+                </div>
+              </div>
+              <SidebarNav sections={nav} collapsed={false} badges={badges} onNavigate={() => setMobileOpen(false)} large />
+              <div className="flex gap-2 border-t border-border px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+                <Link href="/konto" onClick={() => setMobileOpen(false)} className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-surface-3 text-[15px] font-medium text-fg active:bg-border">
+                  <UserCog className="size-[18px]" /> Mein Konto
+                </Link>
+                <form action="/abmelden" method="post">
+                  <button type="submit" className="flex h-11 items-center justify-center gap-2 rounded-xl px-4 text-[15px] font-medium text-[var(--tone-red-fg)] active:bg-[var(--tone-red-bg)]" aria-label="Abmelden">
+                    <LogOut className="size-[18px]" /> Abmelden
+                  </button>
+                </form>
+              </div>
             </D.Content>
           </D.Portal>
         </D.Root>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b border-border bg-surface/90 px-3 backdrop-blur supports-[backdrop-filter]:bg-surface/80 sm:px-5">
+          <header className="sticky top-0 z-40 flex h-16 items-center gap-2 border-b border-border bg-[var(--bg)]/85 px-3 backdrop-blur-md sm:h-14 sm:px-5">
             <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Navigation öffnen">
               <MenuIcon />
             </Button>
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex h-8 w-full max-w-[420px] items-center gap-2 rounded-md border border-border bg-surface-2 px-2.5 text-sm text-subtle transition-colors hover:border-border-strong"
+              className="flex h-10 w-full max-w-[420px] items-center gap-2 rounded-full border border-border bg-surface px-3.5 text-sm text-subtle shadow-xs transition-colors hover:border-border-strong sm:h-9"
             >
               <Search className="size-4" />
               <span className="truncate">Suchen …</span>
@@ -143,7 +168,7 @@ export function AppShell({
               <Menu>
                 <MenuTrigger asChild>
                   <button type="button" className="ml-1 rounded-full outline-offset-2" aria-label="Profilmenü">
-                    <Avatar initials={user.initials} className="size-8 bg-brand-soft text-brand-soft-fg ring-0" />
+                    <Avatar initials={user.initials} className="size-9 bg-brand-soft text-brand-soft-fg ring-0 sm:size-8" />
                   </button>
                 </MenuTrigger>
                 <MenuContent className="w-64">
@@ -188,7 +213,7 @@ export function AppShell({
               </Menu>
             </div>
           </header>
-          <main className="mx-auto w-full max-w-[1480px] flex-1 px-3 py-5 sm:px-6 sm:py-6">{children}</main>
+          <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-5 sm:px-6 sm:py-6">{children}</main>
         </div>
       </div>
       <CommandPalette open={searchOpen} onOpenChange={setSearchOpen} nav={nav} />
