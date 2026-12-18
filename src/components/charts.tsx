@@ -2,6 +2,7 @@
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis, Line, LineChart, Legend } from "recharts";
 
 const axis = { fontSize: 11, fill: "var(--fg-subtle)" };
+const compact = (v: number) => (Math.abs(v) >= 1000 ? `${Math.round(v / 100) / 10}k`.replace(".", ",") : String(v));
 
 function TipBox({ active, payload, label, unit }: { active?: boolean; payload?: { name: string; value: number; color?: string; payload?: { fill?: string } }[]; label?: string; unit?: string }) {
   if (!active || !payload?.length) return null;
@@ -21,10 +22,10 @@ function TipBox({ active, payload, label, unit }: { active?: boolean; payload?: 
 export function SimpleBars({ data, xKey, bars, unit, height = 200, stacked }: { data: Record<string, unknown>[]; xKey: string; bars: { key: string; label: string; color: string }[]; unit?: string; height?: number; stacked?: boolean }) {
   return (
     <ResponsiveContainer width="100%" height={height}>
-      <BarChart data={data} margin={{ top: 6, right: 4, left: -18, bottom: 0 }} barCategoryGap="28%">
+      <BarChart data={data} margin={{ top: 6, right: 4, left: -8, bottom: 0 }} barCategoryGap="28%">
         <CartesianGrid vertical={false} stroke="var(--border)" />
         <XAxis dataKey={xKey} tickLine={false} axisLine={false} tick={axis} />
-        <YAxis tickLine={false} axisLine={false} tick={axis} width={44} />
+        <YAxis tickLine={false} axisLine={false} tick={axis} width={44} tickFormatter={compact} />
         <Tooltip cursor={{ fill: "var(--surface-3)" }} content={<TipBox unit={unit} />} />
         {bars.length > 1 && <Legend iconType="square" iconSize={8} wrapperStyle={{ fontSize: 11, color: "var(--fg-muted)" }} />}
         {bars.map((b, i) => (
