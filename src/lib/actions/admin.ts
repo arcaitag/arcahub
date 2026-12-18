@@ -149,3 +149,45 @@ export async function deleteRole(id: string): Promise<ActionResult> {
   rev();
   return { ok: true };
 }
+
+// ------------------------------------------------------------------ Integrationen
+export async function setIntegrationApproval(key: string, enabled: boolean): Promise<ActionResult> {
+  const s = await assertStaff("admin.integrations");
+  const k = z.string().regex(/^[a-z0-9_]{2,40}$/).parse(key);
+  const supabase = await createClient();
+  const { error, count } = await supabase.from("integrations").update({ enabled, approved_by: enabled ? s.id : null, approved_at: enabled ? new Date().toISOString() : null }, { count: "exact" }).eq("key", k);
+  if (error) return { ok: false, error: friendlyError(error.message) };
+  if (!count) return { ok: false, error: "Integration nicht gefunden" };
+  rev();
+  return { ok: true };
+}
+
+// ------------------------------------------------------------------ Vorlagen
+export async function saveReplyTemplate(id: string | null, input: { name: string; body: string; is_internal: boolean }): Promise<ActionResult> {
+  const s = await assertStaff("admin.templates");
+  const p = z.object({ name: z.string().trim().min(2).max(80), body: z.string().trim().min(2).max(8000), is_internal: z.boolean() }).safeParse(input);
+  if (!p.success) return { ok: false, error: "Name und Text erforderlich" };
+  const supabase = await createClient();
+  const { error } = id ? await supabase.from("reply_templates").update(p.data).eq("id", uuid.parse(id)) : await supabase.from("reply_templates").insert({ ...p.data, created_by: s.id });
+  if (error) return { ok: false, error: friendlyError(error.message) };
+  rev();
+  return { ok: true };
+}
+export async function deleteReplyTemplate(id: string): Promise<ActionResult> {
+  await assertStaff("admin.templates");
+  const supabase = await createClient();
+  const { error } = await supabase.from("reply_templates").delete().eq("id", uuid.parse(id));
+  if (error) return { ok: false, error: friendlyError(error.message) };
+  rev();
+  return { ok: true };
+}
+
+// ------------------------------------------------------------------ Automatisierungen
+export async function runAutomation(job: string): Promise<ActionResult> {
+  await assertStaff("admin.automations");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("automation_run", { p_job: z.enum(["arca-maintenance", "arca-reminders", "arca-contracts"]).parse(job) });
+  if (error) return { ok: false, error: friendlyError(error.message) };
+  rev();
+  return { ok: true, message: data as string };
+}
