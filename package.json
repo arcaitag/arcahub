@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:db": "vitest run tests/db",
+    "db:reset-local": "bash scripts/db-reset-local.sh --seed"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

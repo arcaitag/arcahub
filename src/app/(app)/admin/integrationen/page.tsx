@@ -11,10 +11,10 @@ export const metadata = { title: "Integrationen" };
 
 /** Welche Server-Secrets eine Integration braucht. Es wird nur geprüft, ob sie gesetzt sind, nie ihr Inhalt. */
 const SECRETS: Record<string, string[]> = {
-  microsoft_graph_mail: ["MS_GRAPH_TENANT_ID", "MS_GRAPH_CLIENT_ID", "MS_GRAPH_CLIENT_SECRET"],
+  microsoft_graph_mail: ["GRAPH_TENANT_ID", "GRAPH_CLIENT_ID", "GRAPH_CLIENT_SECRET", "SUPABASE_SECRET_KEY", "CRON_SECRET"],
   entra_sso: ["SUPABASE_AZURE_CLIENT_ID"],
-  microsoft365: ["MS_GRAPH_TENANT_ID", "MS_GRAPH_CLIENT_ID", "MS_GRAPH_CLIENT_SECRET"],
-  intune: ["MS_GRAPH_TENANT_ID", "MS_GRAPH_CLIENT_ID", "MS_GRAPH_CLIENT_SECRET"],
+  microsoft365: ["GRAPH_TENANT_ID", "GRAPH_CLIENT_ID", "GRAPH_CLIENT_SECRET"],
+  intune: ["GRAPH_TENANT_ID", "GRAPH_CLIENT_ID", "GRAPH_CLIENT_SECRET"],
   ninjaone: ["NINJAONE_CLIENT_ID", "NINJAONE_CLIENT_SECRET"],
   teamviewer: ["TEAMVIEWER_API_TOKEN"],
   unifi: ["UNIFI_API_KEY"],

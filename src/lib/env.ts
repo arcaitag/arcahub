@@ -10,7 +10,7 @@ export const env = {
 
 /** Freier Rollenwechsel ist ausschliesslich ausserhalb der Produktion möglich. */
 export function devRoleSwitchEnabled() {
-  return env.appEnv !== "production" && process.env.ARCA_DEV_ROLE_SWITCH === "true" && !!process.env.ARCA_SEED_PASSWORD;
+  return env.appEnv === "development" && process.env.NODE_ENV !== "production" && process.env.ARCA_DEV_ROLE_SWITCH === "true" && !!process.env.ARCA_SEED_PASSWORD;
 }
 
 export function graphConfigured() {
