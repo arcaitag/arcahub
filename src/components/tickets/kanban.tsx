@@ -85,7 +85,7 @@ export function TicketKanban({ rows, canEdit }: { rows: TicketRow[]; canEdit: bo
   };
 
   return (
-    <DndContext sensors={sensors} onDragStart={(e) => setActive(items.find((x) => x.id === e.active.id) ?? null)} onDragEnd={onEnd} onDragCancel={() => setActive(null)}>
+    <DndContext id="ticket-kanban" sensors={sensors} onDragStart={(e) => setActive(items.find((x) => x.id === e.active.id) ?? null)} onDragEnd={onEnd} onDragCancel={() => setActive(null)}>
       <div className="flex gap-3 overflow-x-auto p-3">
         {COLUMNS.map((s) => (
           <Column key={s} status={s} items={items.filter((t) => t.status === s)} canEdit={canEdit} />

@@ -178,3 +178,13 @@
 .cmdk-group [cmdk-group-heading] { padding: 8px 10px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fg-subtle); }
 .cmdk-item { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 7px; font-size: 13px; color: var(--fg); cursor: pointer; }
 .cmdk-item[data-selected="true"] { background: var(--surface-3); }
+
+/* Druck */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  .no-print { display: none !important; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .print-doc .prose-doc { font-size: 11pt; color: #111; }
+  .print-doc table, .print-doc pre, .print-doc img { break-inside: avoid; }
+  .print-doc h1, .print-doc h2, .print-doc h3 { break-after: avoid; }
+}
