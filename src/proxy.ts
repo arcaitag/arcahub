@@ -29,6 +29,10 @@ function buildCsp(nonce: string) {
  * Die eigentliche Berechtigungsprüfung erfolgt serverseitig in Seiten/Aktionen und in der Datenbank (RLS).
  */
 export async function proxy(request: NextRequest) {
+  // Eigene Portal-Adresse (z. B. portal.arca-it.ch): Startseite führt direkt ins Kundenportal
+  if (request.nextUrl.pathname === "/" && (request.headers.get("host") ?? "").startsWith("portal.")) {
+    return NextResponse.redirect(new URL("/portal", request.url));
+  }
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const csp = buildCsp(nonce);
   const requestHeaders = new Headers(request.headers);

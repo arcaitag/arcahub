@@ -11,6 +11,8 @@ Stand: 18.12.2026
 | Quellcode | https://github.com/arcaitag/arcahub |
 | Demodaten | ausschliesslich fiktiv, Konten `*@arca-hub.example` |
 
+Anleitung für den Produktivbetrieb: [docs/PRODUKTION.md](docs/PRODUKTION.md)
+
 ## Fertig
 
 | Bereich | Inhalt |
