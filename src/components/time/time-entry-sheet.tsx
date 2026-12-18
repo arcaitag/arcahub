@@ -139,10 +139,10 @@ export function TimeEntrySheet({ open, onOpenChange, prefill, canEditOthers }: {
               <Input type="date" name="entry_date" defaultValue={p.entry_date ?? todayCH()} required />
             </Field>
             <Field label="Von">
-              <Input type="time" name="start_time" defaultValue={p.start_time ?? ""} />
+              <Input type="time" name="start_time" defaultValue={p.start_time?.slice(0, 5) ?? ""} />
             </Field>
             <Field label="Bis">
-              <Input type="time" name="end_time" defaultValue={p.end_time ?? ""} />
+              <Input type="time" name="end_time" defaultValue={p.end_time?.slice(0, 5) ?? ""} />
             </Field>
             <Field label="Dauer" hint="z. B. 1:30 oder 45">
               <Input name="duration" defaultValue={minutesToInput(p.duration_minutes)} placeholder="h:mm" inputMode="text" />

@@ -4,15 +4,15 @@ import { cn } from "@/lib/utils";
 export const fieldBase =
   "w-full rounded-md border border-border bg-surface px-2.5 text-sm text-fg shadow-xs placeholder:text-subtle transition-colors hover:border-border-strong focus:border-brand focus:outline-none focus:ring-3 focus:ring-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-[var(--tone-red-dot)]";
 
-export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
+export function Input({ className, ...props }: React.ComponentProps<"input">) {
   return <input className={cn(fieldBase, "h-8", className)} {...props} />;
 }
 
-export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+export function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
   return <textarea className={cn(fieldBase, "min-h-[84px] py-2 leading-relaxed", className)} {...props} />;
 }
 
-export function Select({ className, children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
+export function Select({ className, children, ...props }: React.ComponentProps<"select">) {
   return (
     <select
       className={cn(

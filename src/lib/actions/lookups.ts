@@ -46,3 +46,24 @@ export async function lookupBase() {
     staff: ((staff.data ?? []) as { id: string; full_name: string; initials: string }[]).map((s) => ({ value: s.id, label: s.full_name, hint: s.initials })),
   };
 }
+
+/** Dokumente eines Kunden plus Wissensartikel für Verknüpfungen. */
+export async function lookupDocuments(customerId: string | null): Promise<Option[]> {
+  await assertStaff("docs.view");
+  const supabase = await createClient();
+  let q = supabase.from("documents").select("id, title, space, customers(name)").is("archived_at", null).order("title").limit(400);
+  q = customerId ? q.or(`customer_id.eq.${customerId},space.eq.kb`) : q;
+  const { data } = await q;
+  return ((data ?? []) as unknown as { id: string; title: string; space: string; customers: { name: string } | null }[]).map((d) => ({
+    value: d.id,
+    label: d.title,
+    hint: d.space === "kb" ? "Wissen" : d.customers?.name ?? undefined,
+  }));
+}
+
+export async function lookupKbFolders(): Promise<Option[]> {
+  await assertStaff("kb.view");
+  const supabase = await createClient();
+  const { data } = await supabase.from("doc_folders").select("id, name").eq("space", "kb").is("archived_at", null).order("name");
+  return (data ?? []).map((f) => ({ value: f.id, label: f.name }));
+}

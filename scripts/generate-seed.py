@@ -305,6 +305,9 @@ for i in range(40):
     created = datetime(2026, 12, 17, 9, 0) - timedelta(days=int(60 * (40 - i) / 40), hours=random.randint(0, 8), minutes=random.randint(0, 59))
     if status in ("neu",):
         created = datetime(2026, 12, 18, 7, 30) - timedelta(hours=random.randint(1, 40))
+    elif status in ("zugewiesen", "in_bearbeitung", "warten_kunde", "warten_drittanbieter", "geplant"):
+        # Offene Tickets sind überwiegend jung; einzelne ältere mit überschrittener SLA
+        created = datetime(2026, 12, 18, 8, 0) - timedelta(days=random.choice([0, 1, 1, 2, 3, 4, 6, 9, 14]), hours=random.randint(0, 9), minutes=random.randint(0, 59))
     assignee = None if status == "neu" else random.choice(["sam.keller", "robin.frei", "robin.frei", "laura.meier"])
     prio = random.choices(["tief", "normal", "hoch", "kritisch"], weights=[2, 6, 3, 1])[0]
     contact = random.choice(contacts[k])[0]
@@ -315,10 +318,14 @@ for i in range(40):
     number = 1001 + i
     source = random.choice(["intern", "email", "email", "portal", "telefon"])
     project = projects.get(k) if random.random() < 0.3 else None
-    due = created + timedelta(hours={"kritisch": 4, "hoch": 8, "normal": 48, "tief": 120}[prio])
+    due = created + timedelta(hours={"kritisch": 8, "hoch": 24, "normal": 72, "tief": 168}[prio])
+    if status in ("warten_kunde", "warten_drittanbieter", "geplant"):
+        due = max(due, datetime(2026, 12, 18, 8, 0) + timedelta(days=random.randint(1, 6)))
     resolved = created + timedelta(hours=random.randint(2, 70)) if status in ("geloest", "abgeschlossen") else None
     first_resp = created + timedelta(minutes=random.randint(10, 200)) if status != "neu" else None
-    tickets.append(dict(id=tid, k=k, status=status, assignee=assignee, created=created, number=number, subject=subj, cat=cat, project=project, prio=prio))
+    tickets.append(dict(id=tid, k=k, status=status, assignee=assignee, created=created, number=number, subject=subj, cat=cat, project=project, prio=prio,
+                        until=(resolved.date() if resolved else TODAY), resolved=resolved,
+                        updated=min(datetime(2026, 12, 18, 9, 30), (resolved or created) + timedelta(hours=random.randint(1, 30)))))
     w(
         "insert into public.tickets (id, number, subject, description, customer_id, contact_id, location_id, assignee_id, category_id, priority, status, source, project_id, "
         "created_at, updated_at, due_at, first_response_at, resolved_at, closed_at, requester_email, follow_up_at, follow_up_note, rating) values ("
@@ -342,6 +349,12 @@ for i in range(40):
     if i % 5 == 0 and assignee:
         other = "sam.keller" if assignee != "sam.keller" else "robin.frei"
         w(f"insert into public.ticket_participants (ticket_id, user_id) values ({q(tid)}, {q(staff_ids[other])}) on conflict do nothing;")
+# Endzustand ohne Trigger setzen (eingehende Nachrichten öffnen Tickets sonst automatisch wieder)
+w("alter table public.tickets disable trigger user;")
+for t in tickets:
+    w(f"update public.tickets set status = {q(t['status'])}, updated_at = {q(t['updated'])}, resolved_at = {q(t['resolved'])}, "
+      f"closed_at = {q(t['resolved'] + timedelta(days=2) if t['status'] == 'abgeschlossen' and t['resolved'] else None)} where id = {q(t['id'])};")
+w("alter table public.tickets enable trigger user;")
 w("select setval('public.ticket_number_seq', 1040);")
 
 # ---------------------------------------------------------------- Zeiteinträge (mehrere Monate)
@@ -369,8 +382,8 @@ while d <= TODAY:
                 else:
                     cid = q(cust[k]["id"])
                     billable = random.random() > 0.12
-                    cand = [t for t in tickets if t["k"] == k and t["created"].date() <= d]
-                    ticket = random.choice(cand)["id"] if cand and random.random() < 0.7 else None
+                    cand = [t for t in tickets if t["k"] == k and t["created"].date() <= d <= t["until"] and (d - t["created"].date()).days <= 7 and t["status"] != "neu"]
+                    ticket = random.choice(cand)["id"] if cand and random.random() < 0.45 else None
                     project = projects.get(k) if (not ticket and random.random() < 0.5) else None
                     act = random.choice(ACTIVITIES[cat])
                 start_h = random.choice([8, 9, 10, 13, 14, 15])
