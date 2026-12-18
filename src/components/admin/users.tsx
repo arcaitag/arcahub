@@ -52,7 +52,7 @@ export function UsersView({ view, users, roles, permissions, customers, selfId, 
         </Notice>
       )}
       <Card className="overflow-hidden">
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="w-full text-sm">
           <thead className="bg-surface-2 text-left text-xs text-subtle"><tr>
             <th className="px-4 py-2 font-medium">Name</th>
             {view === "portal" && <th className="px-4 py-2 font-medium">Kunde</th>}
@@ -71,7 +71,7 @@ export function UsersView({ view, users, roles, permissions, customers, selfId, 
             ))}
             {!shown.length && <tr><td colSpan={6} className="px-4 py-10 text-center text-subtle">Keine Benutzer</td></tr>}
           </tbody>
-        </table>
+        </table></div>
       </Card>
       <CreateUser open={creating} onOpenChange={setCreating} portal={view === "portal"} roles={roles} customers={customers} />
       {edit && <EditUser key={edit.id} user={edit} onClose={() => setEdit(null)} roles={roles} permissions={permissions} customers={customers} selfId={selfId} canPerms={canPerms} />}

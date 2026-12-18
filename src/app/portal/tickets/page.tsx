@@ -20,10 +20,10 @@ export default async function PortalTickets({ searchParams }: { searchParams: Pr
     <>
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <h1 className="text-xl font-semibold">Tickets</h1>
-        <form className="ml-auto"><input type="hidden" name="status" value={f} /><input name="q" defaultValue={sp.q} placeholder="Suchen" className="h-8 w-56 rounded-md border border-border bg-surface px-2.5 text-sm" /></form>
-        <Button asChild variant="primary"><Link href="/portal/tickets/neu"><Plus /> Neues Ticket</Link></Button>
+        <form className="order-last w-full sm:order-none sm:ml-auto sm:w-auto"><input type="hidden" name="status" value={f} /><input name="q" defaultValue={sp.q} placeholder="Suchen" className="h-8 w-full rounded-md sm:w-56 border border-border bg-surface px-2.5 text-sm" /></form>
+        <Button asChild variant="primary" className="ml-auto sm:ml-0"><Link href="/portal/tickets/neu"><Plus /> Neues Ticket</Link></Button>
       </div>
-      <div className="mb-3 flex gap-1">{tabs.map(([v, l]) => <Link key={v} href={`/portal/tickets?status=${v}`} className={cn("rounded-md px-2.5 py-1 text-sm", f === v ? "bg-surface-3 font-medium" : "text-muted hover:text-fg")}>{l}</Link>)}</div>
+      <div className="-mx-1 mb-3 flex gap-1 overflow-x-auto px-1">{tabs.map(([v, l]) => <Link key={v} href={`/portal/tickets?status=${v}`} className={cn("whitespace-nowrap rounded-md px-2.5 py-1 text-sm", f === v ? "bg-surface-3 font-medium" : "text-muted hover:text-fg")}>{l}</Link>)}</div>
       <Card className="overflow-hidden"><PortalTicketTable tickets={rows} showContact={!!ctx?.is_company_admin} /></Card>
     </>
   );

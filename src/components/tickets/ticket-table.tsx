@@ -55,8 +55,8 @@ const columns: DataColumn<TicketRow>[] = [
       ),
     meta: { className: "hidden sm:table-cell" },
   }),
-  h.accessor("minutes", { header: "Aufwand", cell: (c) => <span className="tabular text-muted">{c.getValue() ? fmtMinutes(c.getValue()) : "–"}</span>, meta: { className: "hidden lg:table-cell text-right w-24" } }),
-  h.accessor("updated_at", { header: "Geändert", cell: (c) => <span className="whitespace-nowrap text-xs text-subtle">{fmtRelative(c.getValue())}</span>, meta: { className: "hidden xl:table-cell w-32" } }),
+  h.accessor("minutes", { header: "Aufwand", cell: (c) => <span className="tabular text-muted">{c.getValue() ? fmtMinutes(c.getValue()) : "–"}</span>, meta: { className: "hidden lg:table-cell text-right w-24", mobile: "hide" } }),
+  h.accessor("updated_at", { header: "Geändert", cell: (c) => <span className="whitespace-nowrap text-xs text-subtle">{fmtRelative(c.getValue())}</span>, meta: { className: "hidden xl:table-cell w-32", mobile: "hide" } }),
 ];
 
 export function TicketTable({ rows, canEdit, staff }: { rows: TicketRow[]; canEdit: boolean; staff: { value: string; label: string }[] }) {

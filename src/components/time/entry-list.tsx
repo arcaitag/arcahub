@@ -25,7 +25,7 @@ export function EntryList({ rows, showUser, showCustomer = true, showDate = true
   const edit = useEditEntry();
   if (!rows.length) return <p className="px-4 py-8 text-center text-sm text-subtle">Keine Zeiteinträge im gewählten Zeitraum</p>;
   return (
-    <table className="w-full text-sm">
+    <div className="overflow-x-auto"><table className="w-full text-sm">
       <thead className="bg-surface-2 text-left text-xs text-subtle">
         <tr>
           {showDate && <th className="w-24 px-4 py-2 font-medium">Datum</th>}
@@ -61,6 +61,6 @@ export function EntryList({ rows, showUser, showCustomer = true, showDate = true
           </tr>
         ))}
       </tbody>
-    </table>
+    </table></div>
   );
 }

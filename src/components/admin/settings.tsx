@@ -72,7 +72,7 @@ export function RatesView({ categories, canEdit }: { categories: Category[]; can
     <Card className="overflow-hidden">
       <CardHeader title="Leistungsarten und Standardansätze" description="Neue Ansätze gelten ab dem gewählten Datum. Bereits erfasste Zeiten behalten ihren Ansatz."
         actions={canEdit && <Button size="sm" onClick={() => setCat("neu")}><Plus /> Leistungsart</Button>} />
-      <table className="w-full text-sm">
+      <div className="overflow-x-auto"><table className="w-full text-sm">
         <thead className="bg-surface-2 text-left text-xs text-subtle"><tr><th className="px-4 py-2 font-medium">Leistungsart</th><th className="px-4 py-2 text-right font-medium">Aktueller Ansatz</th><th className="px-4 py-2 font-medium">Verlauf</th><th className="w-40" /></tr></thead>
         <tbody className="divide-y divide-border">
           {categories.map((c) => {
@@ -87,7 +87,7 @@ export function RatesView({ categories, canEdit }: { categories: Category[]; can
             );
           })}
         </tbody>
-      </table>
+      </table></div>
       <RateModal open={!!add} title={add ? `Neuer Ansatz ${add.name}` : ""} onClose={() => setAdd(null)} onSave={(rate, from) => run(addServiceRate(add!.id, rate, from))} />
       <CategoryModal value={cat} onClose={() => setCat(null)} />
     </Card>
@@ -133,7 +133,7 @@ export function CustomerTermsView({ customers, categories, canEdit }: { customer
   return (
     <Card className="overflow-hidden">
       <CardHeader title="Kundenspezifische Konditionen" description="Abweichende Ansätze, Pauschalen, Kontingente und Rundung pro Kunde. Leere Felder übernehmen die Standardwerte." />
-      <table className="w-full text-sm">
+      <div className="overflow-x-auto"><table className="w-full text-sm">
         <thead className="bg-surface-2 text-left text-xs text-subtle"><tr><th className="px-4 py-2 font-medium">Kunde</th><th className="px-4 py-2 font-medium">Eigene Ansätze</th><th className="px-4 py-2 font-medium">Pauschale / Kontingent</th><th className="px-4 py-2 font-medium">Rundung</th><th className="w-48" /></tr></thead>
         <tbody className="divide-y divide-border">
           {customers.map((c) => {
@@ -149,7 +149,7 @@ export function CustomerTermsView({ customers, categories, canEdit }: { customer
             );
           })}
         </tbody>
-      </table>
+      </table></div>
       <RateModal open={!!rateFor} title={rateFor ? `Kundenansatz ${rateFor.name}` : ""} onClose={() => setRateFor(null)} onSave={(rate, from) => run(addCustomerRate(rateFor!.id, catId, rate, from))}
         extra={<Field label="Leistungsart"><Select value={catId} onChange={(e) => setCatId(e.target.value)}>{categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select></Field>} />
       {termsFor && <TermsModal key={termsFor.id} customer={termsFor} onClose={() => setTermsFor(null)} />}
@@ -221,7 +221,7 @@ export function SlaView({ policies, canEdit }: { policies: Sla[]; canEdit: boole
   return (
     <Card className="overflow-hidden">
       <CardHeader title="SLA-Stufen" description="Reaktions- und Lösungszeiten pro Priorität (Kalenderzeit)" actions={canEdit && <Button size="sm" onClick={() => setEdit("neu")}><Plus /> SLA-Stufe</Button>} />
-      <table className="w-full text-sm">
+      <div className="overflow-x-auto"><table className="w-full text-sm">
         <thead className="bg-surface-2 text-left text-xs text-subtle"><tr><th className="px-4 py-2 font-medium">Stufe</th>{PRIOS.map(([k, l]) => <th key={k} className="px-4 py-2 font-medium">{l}</th>)}<th className="px-4 py-2 text-right font-medium">Kunden</th></tr></thead>
         <tbody className="divide-y divide-border">
           {policies.map((p) => (
@@ -232,7 +232,7 @@ export function SlaView({ policies, canEdit }: { policies: Sla[]; canEdit: boole
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       {edit && <SlaModal key={edit === "neu" ? "neu" : edit.id} policy={edit === "neu" ? null : edit} onClose={() => setEdit(null)} />}
     </Card>
   );
@@ -247,8 +247,8 @@ function SlaModal({ policy, onClose }: { policy: Sla | null; onClose: () => void
       footer={<><Button variant="ghost" onClick={onClose}>Abbrechen</Button><Button variant="primary" disabled={busy || v.name.length < 2} onClick={async () => { if (await run(saveSla(policy?.id ?? null, { name: v.name, description: v.description, is_default: v.is_default, response_minutes: toNum(v.r), resolution_minutes: toNum(v.s) }))) onClose(); }}>Speichern</Button></>}>
       <div className="space-y-4">
         <Field label="Name"><Input value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} /></Field>
-        <table className="w-full text-sm"><thead className="text-xs text-subtle"><tr><th className="text-left font-medium">Priorität</th><th className="text-left font-medium">Reaktion (Min.)</th><th className="text-left font-medium">Lösung (Min.)</th></tr></thead>
-          <tbody>{PRIOS.map(([k, l]) => <tr key={k}><td className="py-1 pr-2">{l}</td><td className="py-1 pr-2"><Input inputMode="numeric" value={v.r[k]} onChange={(e) => setV({ ...v, r: { ...v.r, [k]: e.target.value } })} /></td><td className="py-1"><Input inputMode="numeric" value={v.s[k]} onChange={(e) => setV({ ...v, s: { ...v.s, [k]: e.target.value } })} /></td></tr>)}</tbody></table>
+        <div className="overflow-x-auto"><table className="w-full text-sm"><thead className="text-xs text-subtle"><tr><th className="text-left font-medium">Priorität</th><th className="text-left font-medium">Reaktion (Min.)</th><th className="text-left font-medium">Lösung (Min.)</th></tr></thead>
+          <tbody>{PRIOS.map(([k, l]) => <tr key={k}><td className="py-1 pr-2">{l}</td><td className="py-1 pr-2"><Input inputMode="numeric" value={v.r[k]} onChange={(e) => setV({ ...v, r: { ...v.r, [k]: e.target.value } })} /></td><td className="py-1"><Input inputMode="numeric" value={v.s[k]} onChange={(e) => setV({ ...v, s: { ...v.s, [k]: e.target.value } })} /></td></tr>)}</tbody></table></div>
         <Checkbox label="Standard für neue Kunden" checked={v.is_default} onChange={(e) => setV({ ...v, is_default: e.target.checked })} />
       </div>
     </Modal>

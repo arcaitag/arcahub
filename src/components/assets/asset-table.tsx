@@ -68,7 +68,7 @@ export function AssetTable({ rows, showCustomer = true, canManage, network = fal
           <Button size="sm" asChild><a href={`/api/inventar/export?ids=${ids}`}><Download /> CSV</a></Button>
           {canManage && (
             <Select
-              className="h-8 w-[160px]"
+              className="h-8 w-[calc(50%-0.25rem)] sm:w-[160px]"
               aria-label="Status setzen"
               value=""
               onChange={async (e) => {

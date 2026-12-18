@@ -27,7 +27,7 @@ function Kpi({ href, label, value, hint, icon: Icon, tone }: { href: string; lab
         <span className="text-xs font-medium">{label}</span>
         <Icon className={cn("size-4", tone === "red" && "text-[var(--tone-red-dot)]", tone === "amber" && "text-[var(--tone-amber-dot)]")} />
       </div>
-      <p className="mt-2 text-[26px] font-semibold leading-8 tracking-tight tabular">{value}</p>
+      <p className="mt-2 break-words text-xl font-semibold leading-7 tracking-tight tabular sm:text-[26px] sm:leading-8">{value}</p>
       <p className="mt-1 flex items-center gap-1 text-xs text-subtle">
         {hint}
         <ArrowUpRight className="ml-auto size-3.5 opacity-0 transition-opacity group-hover:opacity-100" />

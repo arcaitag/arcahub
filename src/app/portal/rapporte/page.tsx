@@ -16,7 +16,7 @@ export default async function PortalReports() {
       <h1 className="mb-1 text-xl font-semibold">Leistungsrapporte</h1>
       <p className="mb-4 text-sm text-muted">Von Arca-IT freigegebene Rapporte über die erbrachten Leistungen.</p>
       <Card className="overflow-hidden">
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="w-full text-sm">
           <thead className="bg-surface-2 text-left text-xs text-subtle"><tr><th className="px-4 py-2 font-medium">Rapport</th><th className="px-4 py-2 font-medium">Zeitraum</th><th className="px-4 py-2 text-right font-medium">Zeit</th>{anyAmounts && <th className="px-4 py-2 text-right font-medium">Total inkl. MWST</th>}<th className="w-24" /></tr></thead>
           <tbody className="divide-y divide-border">
             {rows.map((r) => (
@@ -30,7 +30,7 @@ export default async function PortalReports() {
             ))}
             {!rows.length && <tr><td colSpan={5} className="px-4 py-10 text-center text-subtle">Noch keine Rapporte freigegeben</td></tr>}
           </tbody>
-        </table>
+        </table></div>
       </Card>
     </>
   );

@@ -33,16 +33,16 @@ export default async function Docs({ searchParams }: { searchParams: Promise<SP>
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-subtle" />
           <Input name="q" defaultValue={sp.q} placeholder="Volltextsuche in Titel, Inhalt und Tags" className="pl-8" aria-label="Dokumentation durchsuchen" />
         </div>
-        <Select name="bereich" defaultValue={sp.bereich ?? ""} className="w-[150px]" aria-label="Bereich">
+        <Select name="bereich" defaultValue={sp.bereich ?? ""} className="w-[calc(50%-0.25rem)] sm:w-[150px]" aria-label="Bereich">
           <option value="">Alle Bereiche</option>
           <option value="kunden">Kundendokumentation</option>
           {s.permissions.has("kb.view") && <option value="wissen">Wissensdatenbank</option>}
         </Select>
-        <Select name="kunde" defaultValue={sp.kunde ?? ""} className="w-[180px]" aria-label="Kunde">
+        <Select name="kunde" defaultValue={sp.kunde ?? ""} className="w-[calc(50%-0.25rem)] sm:w-[180px]" aria-label="Kunde">
           <option value="">Alle Kunden</option>
           {ov.customers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </Select>
-        <Select name="status" defaultValue={sp.status ?? ""} className="w-[140px]" aria-label="Status">
+        <Select name="status" defaultValue={sp.status ?? ""} className="w-[calc(50%-0.25rem)] sm:w-[140px]" aria-label="Status">
           <option value="">Alle Status</option>
           {Object.entries(DOC_STATUS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
         </Select>
@@ -60,7 +60,7 @@ export default async function Docs({ searchParams }: { searchParams: Promise<SP>
         <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
           <Card className="overflow-hidden">
             <CardHeader title="Kunden" description="Vollständigkeit der Pflichtdokumentation" />
-            <table className="w-full border-t border-border text-sm">
+            <div className="overflow-x-auto"><table className="w-full border-t border-border text-sm">
               <thead className="bg-surface-2 text-left text-xs text-subtle">
                 <tr>
                   <th className="px-4 py-2 font-medium">Kunde</th>
@@ -94,7 +94,7 @@ export default async function Docs({ searchParams }: { searchParams: Promise<SP>
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </Card>
 
           <div className="space-y-5">

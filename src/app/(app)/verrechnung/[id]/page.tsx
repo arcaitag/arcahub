@@ -37,7 +37,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
       <div className="grid gap-5 xl:grid-cols-[1fr_320px]">
         <div className="space-y-5">
           <Card className="overflow-hidden">
-            <table className="w-full text-sm">
+            <div className="overflow-x-auto"><table className="w-full text-sm">
               <thead className="bg-surface-2 text-left text-xs text-subtle"><tr><th className="w-24 px-4 py-2 font-medium">Datum</th><th className="px-4 py-2 font-medium">Leistung</th><th className="px-4 py-2 font-medium">Mitarbeitende</th><th className="px-4 py-2 text-right font-medium">Zeit</th><th className="px-4 py-2 text-right font-medium">Ansatz</th><th className="px-4 py-2 text-right font-medium">Betrag</th>{draft && <th className="w-10" />}</tr></thead>
               {invoiceGroups(lines).map(([g, ls]) => (
                 <tbody key={g} className="divide-y divide-border border-t border-border">
@@ -56,7 +56,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
                 </tbody>
               ))}
               {!lines.length && <tbody><tr><td colSpan={7} className="px-4 py-10 text-center text-subtle">Keine Positionen</td></tr></tbody>}
-            </table>
+            </table></div>
             <div className="ml-auto w-full max-w-xs space-y-1 border-t border-border px-4 py-3 text-sm">
               <div className="flex justify-between text-muted"><span>Total Zeit</span><span className="tabular">{fmtMinutes(inv.total_minutes)}</span></div>
               {invoiceTotals(inv).map(([k, v]) => <div key={k} className="flex justify-between text-muted"><span>{k}</span><span className="tabular">{fmtChf(v)}</span></div>)}

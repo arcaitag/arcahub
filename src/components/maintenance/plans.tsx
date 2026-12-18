@@ -77,7 +77,7 @@ export function PlansView({ plans, canManage, customerId }: { plans: PlanRow[]; 
             {f === "aktiv" ? "Aktiv" : f === "faellig" ? "Fällig in 14 Tagen" : "Alle"}
           </button>
         ))}
-        <div className="ml-auto flex gap-2">
+        <div className="ml-auto flex flex-wrap gap-2">
           {canManage && !customerId && (
             <ConfirmDialog
               title="Fällige Wartungen jetzt erzeugen?"

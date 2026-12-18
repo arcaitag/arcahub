@@ -27,7 +27,7 @@ export default async function CustomerHistory({ params, searchParams }: { params
     <Card className="overflow-hidden">
       <CardHeader title="Änderungshistorie" description="Protokoll aller Änderungen an diesem Kunden und seinen Daten. Einträge können nicht verändert werden." />
       {rows.length ? (
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="w-full text-sm">
           <thead className="bg-surface-2 text-left text-xs text-subtle"><tr><th className="w-40 px-4 py-2 font-medium">Zeitpunkt</th><th className="w-40 px-4 py-2 font-medium">Person</th><th className="w-48 px-4 py-2 font-medium">Bereich</th><th className="px-4 py-2 font-medium">Änderung</th></tr></thead>
           <tbody className="divide-y divide-border">
             {rows.slice(0, PAGE).map((r) => (
@@ -39,7 +39,7 @@ export default async function CustomerHistory({ params, searchParams }: { params
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       ) : <EmptyState className="py-12" title="Keine Einträge" />}
       {(page > 0 || more) && (
         <div className="flex justify-between border-t border-border px-4 py-2">

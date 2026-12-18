@@ -32,7 +32,7 @@ export default async function Integrations() {
       <PageHeader title="Integrationen" description="Externe Anbindungen werden erst nach Ihrer Freigabe eingerichtet. Zugangsdaten liegen ausschliesslich in der serverseitigen Secret-Verwaltung, nie in der Datenbank." />
       <Notice tone="blue" className="mb-5" title="Aktuell ist keine Integration aktiv">Es werden keine Daten von externen Systemen abgerufen oder E-Mails versendet. Funktionen, die darauf angewiesen sind, sind in der Oberfläche als blockiert markiert.</Notice>
       <Card className="overflow-hidden">
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="w-full text-sm">
           <thead className="bg-surface-2 text-left text-xs text-subtle"><tr><th className="px-4 py-2 font-medium">Integration</th><th className="px-4 py-2 font-medium">Kategorie</th><th className="px-4 py-2 font-medium">Zugangsdaten</th><th className="px-4 py-2 font-medium">Status</th><th className="px-4 py-2 font-medium">Freigabe</th></tr></thead>
           <tbody className="divide-y divide-border">
             {(data ?? []).map((i) => {
@@ -49,7 +49,7 @@ export default async function Integrations() {
               );
             })}
           </tbody>
-        </table>
+        </table></div>
       </Card>
     </>
   );

@@ -90,7 +90,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
       <Card className="overflow-hidden">
         <CardHeader title="Audit-Log" description="Unveränderliches Protokoll aller Änderungen und Exporte. Finanzbezogene Einträge nur mit Finanzrecht sichtbar."
           actions={<form className="flex gap-2"><input type="hidden" name="bereich" value="protokoll" /><Select name="tabelle" defaultValue={sp.tabelle ?? ""} className="w-52"><option value="">Alle Bereiche</option>{Object.entries(AUDIT_TABLE).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select><Button type="submit" size="sm">Filtern</Button></form>} />
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="w-full text-sm">
           <thead className="bg-surface-2 text-left text-xs text-subtle"><tr><th className="w-40 px-4 py-2 font-medium">Zeitpunkt</th><th className="w-40 px-4 py-2 font-medium">Person</th><th className="w-52 px-4 py-2 font-medium">Bereich</th><th className="px-4 py-2 font-medium">Änderung</th></tr></thead>
           <tbody className="divide-y divide-border">
             {rows.slice(0, 100).map((r) => (
@@ -102,7 +102,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
         <div className="flex justify-between border-t border-border px-4 py-2">
           {page > 0 ? <Button asChild size="sm" variant="ghost"><Link href={qs({ seite: page - 1 })}>Neuere</Link></Button> : <span />}
           {rows.length > 100 && <Button asChild size="sm" variant="ghost"><Link href={qs({ seite: page + 1 })}>Ältere</Link></Button>}

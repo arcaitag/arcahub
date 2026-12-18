@@ -25,7 +25,7 @@ export function AssetFilters({ customers }: { customers?: { id: string; name: st
   }, [q, sp, set]);
   return (
     <div className="flex flex-wrap items-center gap-2 border-b border-border p-3">
-      <div className="relative w-full max-w-[260px]">
+      <div className="relative w-full sm:max-w-[260px]">
         <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-subtle" />
         <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Name, Inventar-Nr., Seriennummer" className="pl-8" aria-label="Geräte suchen" />
       </div>

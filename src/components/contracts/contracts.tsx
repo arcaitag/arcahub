@@ -78,11 +78,11 @@ export function ContractsView({ rows, canManage, canFinance, customerId }: { row
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-subtle" />
           <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Titel, Anbieter, Referenz" className="pl-8" aria-label="Verträge filtern" />
         </div>
-        <Select value={type} onChange={(e) => setType(e.target.value)} className="w-[160px]" aria-label="Typ">
+        <Select value={type} onChange={(e) => setType(e.target.value)} className="w-[calc(50%-0.25rem)] sm:w-[160px]" aria-label="Typ">
           <option value="">Alle Typen</option>
           {Object.entries(CONTRACT_TYPE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </Select>
-        <Select value={status} onChange={(e) => setStatus(e.target.value)} className="w-[140px]" aria-label="Status">
+        <Select value={status} onChange={(e) => setStatus(e.target.value)} className="w-[calc(50%-0.25rem)] sm:w-[140px]" aria-label="Status">
           <option value="">Alle Status</option>
           {Object.entries(CONTRACT_STATUS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
         </Select>

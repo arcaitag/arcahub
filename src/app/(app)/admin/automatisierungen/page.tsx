@@ -27,7 +27,7 @@ export default async function Automations() {
     <>
       <PageHeader title="Automatisierungen" description="Geplante Abläufe laufen in der Datenbank (Zeiten in Schweizer Zeit, Winterzeit)." />
       <Card className="mb-5 overflow-hidden">
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="w-full text-sm">
           <thead className="bg-surface-2 text-left text-xs text-subtle"><tr><th className="px-4 py-2 font-medium">Ablauf</th><th className="px-4 py-2 font-medium">Zeitplan</th><th className="px-4 py-2 font-medium">Letzte Ausführung</th><th className="w-44" /></tr></thead>
           <tbody className="divide-y divide-border">
             {Object.entries(JOBS).map(([k, j]) => {
@@ -49,7 +49,7 @@ export default async function Automations() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </Card>
       {error && <p className="text-sm text-subtle">Status der Jobs konnte nicht gelesen werden.</p>}
     </>

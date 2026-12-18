@@ -156,13 +156,13 @@ export function Conversation({
             const a = it.n.author_id ? staffMap.get(it.n.author_id) : null;
             return (
               <li key={`n${it.n.id}`} className="group rounded-lg border border-[var(--tone-amber-dot)]/30 bg-[var(--tone-amber-bg)]">
-                <div className="flex items-center gap-2 px-4 pt-3 text-xs">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-4 pt-3 text-xs">
                   <Avatar initials={a?.initials ?? "?"} className="size-6 text-[10px]" />
                   <span className="font-medium text-fg">{a?.full_name ?? "Unbekannt"}</span>
                   <span className="inline-flex items-center gap-1 rounded bg-[var(--tone-amber-dot)]/15 px-1.5 py-0.5 font-medium text-[var(--tone-amber-fg)]">
                     <Lock className="size-3" /> Interne Notiz
                   </span>
-                  <span className="ml-auto text-subtle" title={fmtDateTime(it.n.created_at)}>
+                  <span className="ml-auto whitespace-nowrap text-subtle" title={fmtDateTime(it.n.created_at)}>
                     {fmtRelative(it.n.created_at)}
                   </span>
                   {it.n.author_id === meId && (
@@ -180,7 +180,7 @@ export function Conversation({
                     </button>
                   )}
                 </div>
-                <div className="px-4 pb-3 pl-12 pt-1">
+                <div className="px-4 pb-3 pt-1 sm:pl-12">
                   <Body text={it.n.body} />
                 </div>
               </li>
@@ -192,10 +192,10 @@ export function Conversation({
           const name = a?.full_name ?? m.author_name ?? m.author_email ?? "Kunde";
           return (
             <li key={`m${m.id}`} className={cn("rounded-lg border bg-surface", inbound ? "border-border" : "border-border")}>
-              <div className="flex items-center gap-2 px-4 pt-3 text-xs">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-4 pt-3 text-xs">
                 <Avatar initials={a?.initials ?? initials(name)} className={cn("size-6 text-[10px]", inbound && "bg-[var(--tone-blue-bg)] text-[var(--tone-blue-fg)] ring-0")} />
                 <span className="font-medium text-fg">{name}</span>
-                <span className="inline-flex items-center gap-1 text-subtle">
+                <span className="inline-flex items-center gap-1 whitespace-nowrap text-subtle">
                   {inbound ? <ArrowDownLeft className="size-3" /> : <ArrowUpRight className="size-3" />}
                   {inbound ? "Kunde" : "Antwort an Kunde"}
                   {m.channel === "email" ? <Mail className="ml-1 size-3" /> : m.channel === "portal" ? <Globe className="ml-1 size-3" /> : null}
@@ -203,11 +203,11 @@ export function Conversation({
                 {m.email_status === "deaktiviert" && <Badge tone="gray">E-Mail-Versand inaktiv</Badge>}
                 {m.email_status === "ausstehend" && <Badge tone="blue">E-Mail ausstehend</Badge>}
                 {m.email_status === "fehler" && <Badge tone="red">Keine E-Mail-Adresse</Badge>}
-                <span className="ml-auto text-subtle" title={fmtDateTime(m.created_at)}>
+                <span className="ml-auto whitespace-nowrap text-subtle" title={fmtDateTime(m.created_at)}>
                   {fmtRelative(m.created_at)}
                 </span>
               </div>
-              <div className="px-4 pb-3 pl-12 pt-1">
+              <div className="px-4 pb-3 pt-1 sm:pl-12">
                 <Body text={m.body} />
               </div>
             </li>

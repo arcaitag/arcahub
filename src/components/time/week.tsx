@@ -45,7 +45,7 @@ export function WeekGrid({ week, rows }: { week: string; rows: TimeRow[] }) {
         const list = rows.filter((r) => r.entry_date === d).sort((a, b) => (a.start_time ?? "99").localeCompare(b.start_time ?? "99"));
         const total = list.reduce((s, r) => s + r.duration_minutes, 0);
         return (
-          <div key={d} className={cn("flex min-h-[220px] flex-col bg-surface", i >= 5 && "bg-surface-2/60")}>
+          <div key={d} className={cn("flex flex-col bg-surface sm:min-h-[220px]", i >= 5 && "bg-surface-2/60")}>
             <div className={cn("flex items-baseline justify-between border-b border-border px-2.5 py-2", d === today && "bg-brand-soft")}>
               <span className="text-sm font-medium">{WD[i]} <span className="text-muted">{Number(d.slice(8))}.{Number(d.slice(5, 7))}.</span></span>
               <span className="text-xs tabular text-subtle">{total ? fmtMinutes(total) : ""}</span>
@@ -58,8 +58,8 @@ export function WeekGrid({ week, rows }: { week: string; rows: TimeRow[] }) {
                   <p className="line-clamp-2 text-[11px] text-muted">{e.ticket_number ? `ARCA-${e.ticket_number} · ` : ""}{e.activity}</p>
                 </button>
               ))}
-              <button type="button" onClick={() => openTimeEntry({ entry_date: d })} className="mt-auto flex items-center justify-center rounded-md py-1 text-xs text-subtle opacity-0 hover:bg-surface-3 hover:text-fg focus:opacity-100 [div:hover>&]:opacity-100">
-                <Plus className="size-3.5" />
+              <button type="button" onClick={() => openTimeEntry({ entry_date: d })} className="mt-auto flex items-center justify-center gap-1 rounded-md py-1 text-xs text-subtle hover:bg-surface-3 hover:text-fg focus:opacity-100 sm:opacity-0 [div:hover>&]:opacity-100">
+                <Plus className="size-3.5" /><span className="sm:hidden">Zeit erfassen</span>
               </button>
             </div>
           </div>

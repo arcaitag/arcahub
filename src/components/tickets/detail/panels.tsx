@@ -284,12 +284,12 @@ export function TicketTime({ entries, staff, meId, canEditOthers, ticketId, cust
             const mine = e.user_id === meId;
             const editable = (mine || canEditOthers) && e.billing_status !== "verrechnet";
             return (
-              <li key={e.id} className="group flex items-start gap-3 px-4 py-2.5 text-sm">
-                <span className="w-20 shrink-0 tabular text-subtle">{fmtDate(e.entry_date)}</span>
+              <li key={e.id} className="group flex flex-wrap items-start gap-x-3 gap-y-1 px-4 py-2.5 text-sm sm:flex-nowrap">
+                <span className="shrink-0 tabular text-subtle sm:w-20">{fmtDate(e.entry_date)}</span>
                 <span className="w-8 shrink-0 text-xs font-medium text-muted" title={sMap.get(e.user_id)?.full_name}>
                   {sMap.get(e.user_id)?.initials ?? "–"}
                 </span>
-                <div className="min-w-0 flex-1">
+                <div className="order-last min-w-0 basis-full sm:order-none sm:flex-1 sm:basis-auto">
                   <p className="line-clamp-2">{e.activity}</p>
                   <p className="text-xs text-subtle">
                     {e.service_categories?.name ?? "–"}
@@ -297,7 +297,7 @@ export function TicketTime({ entries, staff, meId, canEditOthers, ticketId, cust
                   </p>
                 </div>
                 {e.billing_status !== "offen" && <Badge tone={BILLING_STATUS[e.billing_status]?.tone ?? "gray"}>{BILLING_STATUS[e.billing_status]?.label ?? e.billing_status}</Badge>}
-                <span className="w-14 shrink-0 text-right font-medium tabular">{fmtMinutes(e.duration_minutes)}</span>
+                <span className="ml-auto w-14 shrink-0 text-right font-medium tabular sm:ml-0">{fmtMinutes(e.duration_minutes)}</span>
                 <span className="flex w-12 shrink-0 justify-end gap-1 opacity-0 group-hover:opacity-100">
                   {editable && (
                     <>

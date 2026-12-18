@@ -78,7 +78,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
 
       <Card className="mb-5 overflow-hidden">
         <CardHeader title="Kunden" description="Erfasste Zeit pro Kunde im Zeitraum" />
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="w-full text-sm">
           <thead className="bg-surface-2 text-left text-xs text-subtle"><tr><th className="px-4 py-2 font-medium">Kunde</th><th className="px-4 py-2 text-right font-medium">Total</th><th className="px-4 py-2 text-right font-medium">Verrechenbar</th><th className="px-4 py-2 text-right font-medium">Noch nicht verrechnet</th>{revenue && <th className="px-4 py-2 text-right font-medium">Leistungswert</th>}</tr></thead>
           <tbody className="divide-y divide-border">
             {time.by_customer.map((c) => (
@@ -92,20 +92,20 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
             ))}
             {!time.by_customer.length && <tr><td colSpan={5} className="px-4 py-8 text-center text-subtle">Keine Daten</td></tr>}
           </tbody>
-        </table>
+        </table></div>
       </Card>
 
       <div className="grid gap-5 xl:grid-cols-2">
         <Card className="overflow-hidden">
           <CardHeader title="Mitarbeitende" />
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="w-full text-sm">
             <thead className="bg-surface-2 text-left text-xs text-subtle"><tr><th className="px-4 py-2 font-medium">Name</th><th className="px-4 py-2 text-right font-medium">Total</th><th className="w-40 px-4 py-2 font-medium">Verrechenbar</th></tr></thead>
             <tbody className="divide-y divide-border">
               {time.by_user.map((u) => { const p = pct(u.billable, u.minutes) ?? 0; return (
                 <tr key={u.id}><td className="px-4 py-2">{u.name}</td><td className="px-4 py-2 text-right tabular">{fmtMinutes(u.minutes)}</td><td className="px-4 py-2"><div className="flex items-center gap-2"><Progress value={p} className="flex-1" /><span className="w-9 text-right text-xs tabular text-muted">{p} %</span></div></td></tr>
               ); })}
             </tbody>
-          </table>
+          </table></div>
         </Card>
         <Card>
           <CardHeader title="Tickets" description={`${tickets.created} eröffnet, ${tickets.resolved} gelöst, ${tickets.open_now} aktuell offen`} />

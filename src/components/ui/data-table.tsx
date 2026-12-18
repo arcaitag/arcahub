@@ -57,8 +57,52 @@ export function DataTable<T extends { id: string }>({
   const allSelected = rows.length > 0 && rows.every((r) => selection[r.id]);
   const someSelected = rows.some((r) => selection[r.id]);
 
+  const go = (e: React.MouseEvent, row: T) => {
+    if ((e.target as HTMLElement).closest("a,button,input,label,select,[data-no-row-click]")) return;
+    const href = rowHref?.(row);
+    if (href) {
+      if (e.metaKey || e.ctrlKey) window.open(href, "_blank");
+      else window.location.assign(href);
+    } else onRowClick?.(row);
+  };
+
   return (
-    <div className={cn("overflow-x-auto", className)}>
+    <>
+    {/* Handy: Zeilen als Karten. Erste Spalte als Kennung, zweite als Titel, übrige als Label/Wert. */}
+    <div className={cn("md:hidden", className)}>
+      {rows.length === 0 ? (
+        empty ?? <p className="px-4 py-10 text-center text-sm text-subtle">Keine Einträge</p>
+      ) : (
+        <ul className="divide-y divide-border">
+          {rows.map((row) => {
+            const cells = row.getAllCells().filter((c) => ((c.column.columnDef.meta ?? {}) as { mobile?: string }).mobile !== "hide");
+            const [first, second, ...rest] = cells;
+            const clickable = !!rowHref || !!onRowClick;
+            return (
+              <li key={row.id} className={cn("flex gap-3 px-4 py-3", clickable && "cursor-pointer active:bg-surface-2", selection[row.id] && "bg-brand-soft/40", rowClassName?.(row.original))} onClick={(e) => go(e, row.original)}>
+                {selectable && (
+                  <input type="checkbox" aria-label="Auswählen" className="mt-1 size-4 shrink-0 accent-[var(--brand)]" checked={!!selection[row.id]} onChange={row.getToggleSelectedHandler()} />
+                )}
+                <div className="min-w-0 flex-1 space-y-1.5 text-sm">
+                  {first && <div className="min-w-0 text-xs text-subtle [&_*]:max-w-full"><table.FlexRender cell={first} /></div>}
+                  {second && <div className="min-w-0 [&_*]:!min-w-0 [&_*]:max-w-full"><table.FlexRender cell={second} /></div>}
+                  {rest.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                      {rest.map((c) => (
+                        <div key={c.id} className="min-w-0 max-w-full truncate [&_*]:max-w-full">
+                          <table.FlexRender cell={c} />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+    <div className={cn("hidden overflow-x-auto md:block", className)}>
       <table className="w-full border-collapse text-sm">
         <thead>
           {table.getHeaderGroups().map((g) => (
@@ -143,5 +187,6 @@ export function DataTable<T extends { id: string }>({
         </tbody>
       </table>
     </div>
+    </>
   );
 }

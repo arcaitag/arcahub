@@ -35,7 +35,7 @@ export default async function CustomerFiles({ params, searchParams }: { params: 
         {tabs.map(([v, l]) => <Link key={v} href={`/kunden/${id}/dateien${v ? `?herkunft=${v}` : ""}`} className={`rounded-md px-2.5 py-1 text-sm ${(origin ?? "") === v ? "bg-surface-3 font-medium" : "text-muted hover:text-fg"}`}>{l}</Link>)}
       </div>
       {rows.length ? (
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="w-full text-sm">
           <thead className="bg-surface-2 text-left text-xs text-subtle"><tr><th className="px-4 py-2 font-medium">Datei</th><th className="px-4 py-2 font-medium">Herkunft</th><th className="px-4 py-2 font-medium">Hochgeladen</th><th className="px-4 py-2 text-right font-medium">Grösse</th><th className="w-12" /></tr></thead>
           <tbody className="divide-y divide-border">
             {rows.map((f) => (
@@ -54,7 +54,7 @@ export default async function CustomerFiles({ params, searchParams }: { params: 
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       ) : <EmptyState className="py-12" title="Keine Dateien" description="Dateien aus Tickets und Dokumentation erscheinen automatisch hier." />}
     </Card>
   );

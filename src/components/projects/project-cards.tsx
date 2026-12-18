@@ -15,7 +15,7 @@ export function ProjectCards({ rows, showCustomer = true }: { rows: ProjectRow[]
         const hours = p.minutes / 60;
         const over = p.budget_hours ? hours > p.budget_hours : false;
         return (
-          <Link key={p.id} href={`/projekte/${p.id}`} className="group flex flex-col rounded-lg border border-border bg-surface p-4 shadow-xs transition-colors hover:border-border-strong">
+          <Link key={p.id} href={`/projekte/${p.id}`} className="group flex min-w-0 flex-col rounded-lg border border-border bg-surface p-4 shadow-xs transition-colors hover:border-border-strong">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-mono text-xs text-subtle">{p.number}</p>

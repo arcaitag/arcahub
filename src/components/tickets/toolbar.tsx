@@ -187,7 +187,7 @@ function FilterSelect({ label, value, onChange, options, allLabel, className }: 
       aria-label={label}
       value={value ?? ""}
       onChange={(e) => onChange(e.target.value || null)}
-      className={cn("h-8 w-[156px] pr-8 text-sm", value && value !== "offen" && "border-brand/40 bg-brand-soft/40 text-fg", className)}
+      className={cn("h-8 w-[calc(50%-0.25rem)] sm:w-[156px] pr-8 text-sm", value && value !== "offen" && "border-brand/40 bg-brand-soft/40 text-fg", className)}
     >
       {allLabel && <option value="">{allLabel}</option>}
       {options.map((o) => (

@@ -13,12 +13,12 @@ export default async function PortalLayout({ children }: { children: React.React
   return (
     <div className="min-h-screen bg-surface-2">
       <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-6xl items-center gap-4 px-5 py-3">
+        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:gap-4 sm:px-5">
           <ArcaLogo className="h-[18px] w-auto text-brand" />
-          <span className="border-l border-border pl-3 text-sm text-muted">Kundenportal</span>
-          <div className="ml-auto text-right text-xs leading-4">
-            <p className="font-medium text-fg">{ctx?.user_name}</p>
-            <p className="text-subtle">{ctx?.customer_name}</p>
+          <span className="hidden border-l border-border pl-3 text-sm text-muted sm:inline">Kundenportal</span>
+          <div className="ml-auto min-w-0 text-right text-xs leading-4">
+            <p className="truncate font-medium text-fg">{ctx?.user_name}</p>
+            <p className="truncate text-subtle">{ctx?.customer_name}</p>
           </div>
           <form action="/abmelden" method="post"><button className="rounded-md px-2.5 py-1.5 text-sm text-muted hover:bg-surface-3 hover:text-fg">Abmelden</button></form>
         </div>

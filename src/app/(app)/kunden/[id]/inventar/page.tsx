@@ -27,7 +27,7 @@ export default async function CustomerInventory({ params, searchParams }: { para
             <span key={k} className="rounded-md border border-border bg-surface px-2 py-1"><span className="tabular font-medium text-fg">{n}</span> {ASSET_CATEGORY[k]}</span>
           ))}
         </div>
-        <div className="ml-auto flex gap-2">
+        <div className="ml-auto flex flex-wrap gap-2">
           <Button asChild><a href={`/druck/etiketten?kunde=${id}`} target="_blank" rel="noopener"><QrCode /> Etiketten</a></Button>
           <Button asChild><a href={`/api/inventar/export?kunde=${id}`}><Download /> CSV</a></Button>
           {canManage && <ImportAssetsButton customerId={id} />}

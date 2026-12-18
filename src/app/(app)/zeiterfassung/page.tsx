@@ -29,11 +29,11 @@ export default async function TimePage({ searchParams }: { searchParams: Promise
     <>
       <PageHeader title="Zeiterfassung" description="Erfasste Zeiten pro Woche. Einträge anklicken zum Bearbeiten. Verrechnete Einträge sind gesperrt." />
       <div className="mb-4"><WeekNav week={week} person={person} people={(staff.data as { id: string; full_name: string }[] | null) ?? undefined} /></div>
-      <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Card><CardBody><p className="text-xs text-subtle">Total Woche</p><p className="mt-1 text-xl font-semibold tabular">{fmtMinutes(total)}</p></CardBody></Card>
-        <Card><CardBody><p className="text-xs text-subtle">Verrechenbar</p><p className="mt-1 text-xl font-semibold tabular">{fmtMinutes(billable)}</p><p className="text-xs text-subtle">{total ? Math.round((billable / total) * 100) : 0} % der Arbeitszeit</p></CardBody></Card>
-        <Card><CardBody><p className="text-xs text-subtle">Reisezeit</p><p className="mt-1 text-xl font-semibold tabular">{fmtMinutes(travel)}</p></CardBody></Card>
-        <Card><CardBody><p className="text-xs text-subtle">Kunden</p><p className="mt-1 truncate text-sm">{[...byCustomer.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} ${fmtMinutes(v)}`).join(" · ") || "–"}</p></CardBody></Card>
+      <div className="mb-5 grid grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+        <Card><CardBody className="p-3 sm:p-4"><p className="text-xs text-subtle">Total Woche</p><p className="mt-1 text-xl font-semibold tabular">{fmtMinutes(total)}</p></CardBody></Card>
+        <Card><CardBody className="p-3 sm:p-4"><p className="text-xs text-subtle">Verrechenbar</p><p className="mt-1 text-xl font-semibold tabular">{fmtMinutes(billable)}</p><p className="text-xs text-subtle">{total ? Math.round((billable / total) * 100) : 0} %<span className="hidden sm:inline"> der Arbeitszeit</span></p></CardBody></Card>
+        <Card><CardBody className="p-3 sm:p-4"><p className="text-xs text-subtle">Reisezeit</p><p className="mt-1 text-xl font-semibold tabular">{fmtMinutes(travel)}</p></CardBody></Card>
+        <Card className="col-span-3 sm:col-span-1"><CardBody className="p-3 sm:p-4"><p className="text-xs text-subtle">Kunden</p><p className="mt-1 truncate text-sm">{[...byCustomer.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} ${fmtMinutes(v)}`).join(" · ") || "–"}</p></CardBody></Card>
       </div>
       <WeekGrid week={week} rows={rows} />
       <Card className="mt-5 overflow-hidden">
