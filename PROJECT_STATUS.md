@@ -6,9 +6,9 @@ Stand: 18.12.2026
 
 | Was | Wo |
 | --- | --- |
-| Testauftritt (geschützt durch Vercel-Anmeldung) | Vercel-Projekt `arca-hub` im Team arcaitag; erster Build nach Verbindung mit dem GitHub-Repository |
+| Testauftritt (nur für angemeldete Mitglieder des Vercel-Teams arcaitag) | https://arca-hub-arcaitag.vercel.app |
 | Datenbank, Auth, Dateien | Supabase-Projekt `arca-hub` (eu-central-2, Zürich), kostenloser Plan |
-| Quellcode | dieses Repository |
+| Quellcode | https://github.com/arcaitag/arcahub |
 | Demodaten | ausschliesslich fiktiv, Konten `*@arca-hub.example` |
 
 ## Fertig
