@@ -62,7 +62,9 @@ export default async function Settings({ searchParams }: { searchParams: Promise
     body = <CategoriesView canEdit={p.has("admin.settings")} categories={(data ?? []).map((c) => ({ ...c, tickets: (t ?? []).filter((x) => x.category_id === c.id).length }))} />;
   } else if (tab === "sicherheit") {
     const items = [
-      ["Zwei-Faktor-Anmeldung", "Für alle Mitarbeitenden zwingend (TOTP). Ohne zweiten Faktor ist kein Zugriff auf Daten möglich.", "aktiv"],
+      s.mfaRequired
+        ? ["Zwei-Faktor-Anmeldung", "Für alle Konten zwingend (TOTP oder Microsoft-SSO). Ohne zweiten Faktor liefert die Datenbank keine Daten aus.", "aktiv"]
+        : ["Zwei-Faktor-Anmeldung", "Vorbereitet, aber noch nicht verlangt. Einschalten unter Allgemein, sobald alle Mitarbeitenden einen zweiten Faktor eingerichtet haben.", "offen"],
       ["Zugriffskontrolle in der Datenbank", "Alle Tabellen sind mit Row Level Security geschützt. Finanzdaten liegen in getrennten Tabellen und werden ohne Recht nicht ausgeliefert.", "aktiv"],
       ["Sitzungen", "Sitzungscookies sind httpOnly und secure; der Browser spricht nie direkt mit der Datenbank.", "aktiv"],
       ["Keine Zugangsdaten in der Dokumentation", "Texte, die wie Passwörter oder Schlüssel aussehen, werden beim Speichern abgelehnt. Vorgesehen sind nur Verweise auf den Passwortmanager.", "aktiv"],

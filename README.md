@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ARCA Hub
 
-## Getting Started
+Interne ITSM-Plattform der Arca-IT AG, Bern: Tickets, Kunden, IT-Dokumentation, Inventar, Zeiterfassung,
+Verrechnung, Wissensdatenbank, Projekte, Wartungen, Verträge und Lizenzen, Kalender, Kundenportal und Administration.
+Oberfläche vollständig in Deutsch (Schweiz), Beträge in CHF, Datumsformat TT.MM.JJJJ, Zeitzone Europe/Zurich.
 
-First, run the development server:
+## Technik
+
+- Next.js 16 (App Router, Server Components, Server Actions), React 19, TypeScript, Tailwind CSS 4
+- Supabase in der Region Zürich (eu-central-2): Postgres mit Row Level Security, Auth mit TOTP-MFA, privater Speicher, pg_cron
+- Der Browser spricht nie direkt mit der Datenbank. Alle Zugriffe laufen serverseitig mit der Sitzung der angemeldeten Person (httpOnly-Cookies).
+
+Details: [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md), Stand und offene Punkte: [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+## Lokal starten
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local     # Supabase-URL und Publishable Key eintragen
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Datenbankschema: `supabase/migrations/` (in Reihenfolge anwenden, z. B. `supabase db push`).
+Demodaten (nur fiktive Daten, Domäne `arca-hub.example`): `supabase/seed.sql`, benötigt `arca.seed_password`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm db:reset-local   # lokale Postgres-Instanz: alle Migrationen plus Demodaten
+pnpm test             # Berechtigungs-, Finanzdaten-, Isolations- und Sicherheitstests
+pnpm typecheck
+# Gegen einen laufenden Server: keine Beträge für Personen ohne Finanzrecht
+ARCA_SEED_PASSWORD=... BASE_URL=http://localhost:3000 node scripts/leakcheck.mjs
+```
 
-## Learn More
+Die GitHub-Action `.github/workflows/ci.yml` führt Typprüfung und alle Tests bei jedem Push aus.
 
-To learn more about Next.js, take a look at the following resources:
+## Umgebungen
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Variable | Zweck |
+| --- | --- |
+| `ARCA_ENV` | `development`, `staging` oder `production`. Der Rollenwechsel zum Testen existiert nur bei `development` im Entwicklungsserver. |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Öffentlicher Zugang, durch RLS geschützt |
+| `SUPABASE_SECRET_KEY`, `CRON_SECRET`, `GRAPH_*` | Nur für den E-Mail-Abruf. Erst nach Freigabe setzen, ausschliesslich in der Secret-Verwaltung von Vercel. |

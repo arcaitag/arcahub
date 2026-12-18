@@ -26,7 +26,7 @@ const ROUND = [1, 5, 6, 10, 15, 30];
 const MODES = [["auf", "Aufrunden"], ["kaufmaennisch", "Kaufmännisch"], ["ab", "Abrunden"]];
 
 // ------------------------------------------------------------------ Allgemein
-export type General = { company_name: string; company_street: string | null; company_postal_code: string | null; company_city: string | null; company_phone: string | null; company_email: string | null; support_email: string; sso_domains: string[]; doc_review_default_days: number; contract_reminder_days: number; auto_ack_enabled: boolean; auto_ack_template: string };
+export type General = { company_name: string; company_street: string | null; company_postal_code: string | null; company_city: string | null; company_phone: string | null; company_email: string | null; support_email: string; sso_domains: string[]; doc_review_default_days: number; contract_reminder_days: number; auto_ack_enabled: boolean; auto_ack_template: string; mfa_required: boolean };
 export function GeneralForm({ initial, canEdit }: { initial: General; canEdit: boolean }) {
   const [v, setV] = React.useState({ ...initial, sso: initial.sso_domains.join(", "), review: String(initial.doc_review_default_days), remind: String(initial.contract_reminder_days) });
   const { busy, run } = useSave();
@@ -45,6 +45,7 @@ export function GeneralForm({ initial, canEdit }: { initial: General; canEdit: b
         <Field label="Domänen für Single Sign-on" hint="Neue Konten aus diesen Domänen warten auf Freigabe"><Input value={v.sso} disabled={!canEdit} onChange={(e) => setV({ ...v, sso: e.target.value })} /></Field>
         <Field label="Dokumentation prüfen nach (Tage)"><Input inputMode="numeric" value={v.review} disabled={!canEdit} onChange={(e) => setV({ ...v, review: e.target.value })} /></Field>
         <Field label="Vertragserinnerung vor Kündigungsfrist (Tage)"><Input inputMode="numeric" value={v.remind} disabled={!canEdit} onChange={(e) => setV({ ...v, remind: e.target.value })} /></Field>
+        <div className="sm:col-span-3"><Checkbox label="Zwei-Faktor-Anmeldung (TOTP) für alle Konten verlangen; Microsoft-SSO gilt als zweiter Faktor" checked={v.mfa_required} disabled={!canEdit} onChange={(e) => setV({ ...v, mfa_required: e.target.checked })} /></div>
       </CardBody></Card>
       <Card><CardHeader title="Eingangsbestätigung" description="Wird versendet, sobald die E-Mail-Integration freigegeben und konfiguriert ist. Platzhalter: {{ticket}}" /><CardBody className="space-y-3">
         <Checkbox label="Automatische Eingangsbestätigung senden" checked={v.auto_ack_enabled} disabled={!canEdit} onChange={(e) => setV({ ...v, auto_ack_enabled: e.target.checked })} />
@@ -54,7 +55,7 @@ export function GeneralForm({ initial, canEdit }: { initial: General; canEdit: b
         company_name: v.company_name, company_street: v.company_street || null, company_postal_code: v.company_postal_code || null, company_city: v.company_city || null,
         company_phone: v.company_phone || null, company_email: v.company_email || null, support_email: v.support_email,
         sso_domains: v.sso.split(/[,\s]+/).map((x) => x.trim().toLowerCase()).filter(Boolean), doc_review_default_days: Number(v.review), contract_reminder_days: Number(v.remind),
-        auto_ack_enabled: v.auto_ack_enabled, auto_ack_template: v.auto_ack_template,
+        auto_ack_enabled: v.auto_ack_enabled, auto_ack_template: v.auto_ack_template, mfa_required: v.mfa_required,
       }))}>Speichern</Button>}
     </div>
   );

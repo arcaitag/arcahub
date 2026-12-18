@@ -18,12 +18,20 @@ const general = z.object({
   support_email: z.email(), sso_domains: z.array(z.string().regex(/^[a-z0-9.-]+\.[a-z]{2,}$/i)).max(10),
   doc_review_default_days: z.number().int().min(7).max(1825), contract_reminder_days: z.number().int().min(1).max(365),
   auto_ack_enabled: z.boolean(), auto_ack_template: z.string().trim().min(10).max(4000),
+  mfa_required: z.boolean(),
 });
 export async function saveGeneral(input: z.input<typeof general>): Promise<ActionResult> {
   await assertStaff("admin.settings");
   const p = general.safeParse(input);
   if (!p.success) return { ok: false, error: `Ungültige Angabe: ${p.error.issues[0]?.path.join(".")}` };
   const supabase = await createClient();
+  if (p.data.mfa_required) {
+    // Wer MFA für alle einschaltet, muss selbst schon mit zweitem Faktor angemeldet sein (sonst Aussperrung).
+    const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    const { data: cur } = await supabase.from("app_settings").select("mfa_required").single();
+    if (!cur?.mfa_required && aal?.currentLevel !== "aal2")
+      return { ok: false, error: "Richten Sie zuerst unter «Konto» Ihre eigene Zwei-Faktor-Anmeldung ein und melden Sie sich damit neu an." };
+  }
   const { error } = await supabase.from("app_settings").update(p.data).eq("id", true);
   return done(error);
 }
