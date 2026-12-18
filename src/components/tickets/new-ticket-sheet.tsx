@@ -13,7 +13,7 @@ import { PRIORITY, PRIORITY_ORDER } from "@/lib/labels";
 
 type Rel = Awaited<ReturnType<typeof lookupCustomerRelations>>;
 
-export function NewTicketSheet({ open, onOpenChange, defaults }: { open: boolean; onOpenChange: (o: boolean) => void; defaults?: { customer_id?: string; parent_id?: string; project_id?: string; subject?: string } }) {
+export function NewTicketSheet({ open, onOpenChange, defaults }: { open: boolean; onOpenChange: (o: boolean) => void; defaults?: { customer_id?: string; parent_id?: string; project_id?: string; subject?: string; asset_ids?: string[] } }) {
   const router = useRouter();
   const [customers, setCustomers] = React.useState<ComboOption[]>([]);
   const [base, setBase] = React.useState<Awaited<ReturnType<typeof lookupBase>> | null>(null);
@@ -29,10 +29,11 @@ export function NewTicketSheet({ open, onOpenChange, defaults }: { open: boolean
     if (!open) return;
     setError(null);
     setFiles([]);
-    setAssets([]);
+    setAssets(defaults?.asset_ids ?? []);
     setCustomer(defaults?.customer_id ?? null);
     lookupCustomers().then(setCustomers);
     lookupBase().then(setBase);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, defaults?.customer_id]);
 
   React.useEffect(() => {

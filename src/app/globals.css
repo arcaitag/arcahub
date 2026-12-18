@@ -188,3 +188,7 @@
   .print-doc table, .print-doc pre, .print-doc img { break-inside: avoid; }
   .print-doc h1, .print-doc h2, .print-doc h3 { break-after: avoid; }
 }
+@media print {
+  .labels { width: 210mm; margin: 0; page: labels; }
+}
+@page labels { size: A4; margin: 0; padding-top: 0; }

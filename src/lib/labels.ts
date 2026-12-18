@@ -79,3 +79,8 @@ export const INVOICE_STATUS: Record<string, { label: string; tone: Tone }> = {
   entwurf: { label: "Entwurf", tone: "gray" }, freigegeben: { label: "Freigegeben", tone: "blue" }, verrechnet: { label: "Verrechnet", tone: "green" }, storniert: { label: "Storniert", tone: "red" },
 };
 export const WORK_LOCATION: Record<string, string> = { remote: "Remote", vor_ort: "Vor Ort", intern: "Intern" };
+
+const INTERVAL_PLURAL: Record<string, string> = { taeglich: "Tage", woechentlich: "Wochen", monatlich: "Monate", quartalsweise: "Quartale", halbjaehrlich: "Halbjahre", jaehrlich: "Jahre" };
+export function intervalLabel(unit: string, count: number) {
+  return count > 1 ? `alle ${count} ${INTERVAL_PLURAL[unit] ?? unit}` : INTERVAL[unit] ?? unit;
+}
