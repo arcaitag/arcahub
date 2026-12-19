@@ -19,7 +19,7 @@ export function Sheet({
         <D.Overlay className="fixed inset-0 z-50 bg-overlay data-[state=open]:animate-[fade-in_120ms_ease-out]" />
         <D.Content
           className={cn(
-            "fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-border bg-surface shadow-pop outline-none",
+            "fixed right-0 top-0 z-50 flex h-[100dvh] max-h-[100dvh] w-full flex-col overflow-hidden border-l border-border bg-surface shadow-pop outline-none",
             "data-[state=open]:animate-[slide-in_180ms_cubic-bezier(.2,.8,.2,1)]",
             w,
           )}
@@ -33,8 +33,9 @@ export function Sheet({
               <X className="size-4" />
             </D.Close>
           </div>
+          {/* Aktionen direkt unter dem Titel: bleiben sichtbar, auch wenn das Fenster höher als der Bildschirm ist */}
+          {footer && <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-b border-border bg-surface-2 px-5 py-2.5">{footer}</div>}
           <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">{children}</div>
-          {footer && <div className="flex items-center justify-end gap-2 border-t border-border bg-surface-2 px-5 py-3">{footer}</div>}
         </D.Content>
       </D.Portal>
     </D.Root>
